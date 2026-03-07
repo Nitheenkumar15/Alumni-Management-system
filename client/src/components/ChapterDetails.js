@@ -17,7 +17,7 @@ const ChapterDetails = () => {
                 // Fetch specific chapter details
                 // First try getting all chapters and finding the one (fallback if /:id endpoint doesn't exist)
                 const chaptersRes = await axios.get(`${API_URL}/api/chapters`);
-                const foundChapter = chaptersRes.data.find(c => c.id === parseInt(id) || c._id === id);
+                const foundChapter = chaptersRes.data.find(c => String(c.id) === String(id) || c._id === id);
 
                 setChapter(foundChapter);
 
@@ -94,7 +94,7 @@ const ChapterDetails = () => {
                             <h1 className="text-3xl md:text-5xl font-black mb-4 tracking-tight text-white">{chapter.name}</h1>
                             <div className="flex flex-wrap gap-4 text-sm font-medium text-slate-300">
                                 <span className="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-full">
-                                    <FaMapMarkerAlt className="text-amber-400" /> {chapter.name.split(' ')[0]}
+                                    <FaMapMarkerAlt className="text-amber-400" /> {chapter.name ? chapter.name.split(' ')[0] : 'Chapter'}
                                 </span>
                             </div>
                         </div>

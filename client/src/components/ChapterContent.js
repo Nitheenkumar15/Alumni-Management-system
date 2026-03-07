@@ -27,7 +27,7 @@ const ChapterContent = () => {
   };
 
   return (
-    <div className="pt-20 min-h-screen bg-slate-50 font-sans text-slate-900" data-aos="fade-in">
+    <div className="pt-20 min-h-screen bg-slate-50 font-sans text-slate-900">
       <Navbar />
 
       {/* Hero Section */}
